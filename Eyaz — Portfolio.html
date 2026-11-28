@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eyaz — AI Video &amp; Content Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060c;--ink:#ece8df;--dim:#9a9aa6;--amber:#ffb454;--ice:#6fd3ff;--line:#1c2233;
+--disp:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--body:'Newsreader',Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.6}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 55%,rgba(255,180,84,.16),transparent 70%),radial-gradient(40% 30% at 20% 20%,rgba(111,211,255,.10),transparent 70%);pointer-events:none}
+.bar{position:absolute;left:0;right:0;height:14svh;background:#000;z-index:3;transition:height 2.2s cubic-bezier(.7,0,.2,1)}
+.bar.t{top:0}.bar.b{bottom:0}
+.hero.in .bar{height:9svh}
+.title{position:relative;z-index:2;padding:0 1rem}
+.kicker{font-style:italic;color:var(--amber);letter-spacing:.08em;opacity:0;transition:opacity 1.6s 1.6s}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(5rem,26vw,22rem);line-height:.82;margin:.1em 0;letter-spacing:.04em;
+text-shadow:0 0 60px rgba(255,180,84,.35);filter:blur(24px);opacity:0;transform:scale(1.15);transition:all 2.4s .5s cubic-bezier(.2,.7,.2,1)}
+.sub{font-family:var(--disp);font-weight:700;font-size:clamp(1rem,3.2vw,1.8rem);letter-spacing:.35em;text-transform:uppercase;color:var(--dim);opacity:0;transition:opacity 1.6s 2.2s}
+.hero.in h1{filter:blur(0);opacity:1;transform:none}.hero.in .kicker,.hero.in .sub{opacity:1}
+.down{position:absolute;z-index:4;bottom:calc(9svh + 1rem);left:50%;translate:-50% 0;color:var(--dim);text-decoration:none;font-size:.9rem;animation:bob 2.4s infinite ease-in-out}
+@keyframes bob{50%{translate:-50% 8px}}
+main{max-width:1100px;margin:0 auto;padding:0 1.4rem}
+section{padding:7rem 0 1rem}
+h2{font-family:var(--disp);font-weight:900;font-size:clamp(2.6rem,8vw,5.5rem);line-height:.95;margin:0 0 1rem;letter-spacing:.02em}
+.lead{max-width:34em;color:var(--dim)}
+.reel{display:grid;gap:1.4rem;margin-top:3rem}
+.film{position:relative;display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#0a0f1d,#070a14);min-height:300px;cursor:pointer;transition:transform .5s,border-color .5s}
+.film:hover,.film:focus-visible{transform:translateY(-6px);border-color:var(--amber);outline:none}
+.film .art{height:190px;position:relative;overflow:hidden}
+.film .body{padding:1.4rem 1.6rem 1.8rem}
+.film h3{font-family:var(--disp);font-size:2.2rem;line-height:1;margin:0 0 .5rem;letter-spacing:.03em}
+.film p{margin:0;color:var(--dim);font-size:1.05rem}
+.tag{display:inline-block;margin:.9rem .4rem 0 0;font-size:.85rem;color:var(--ice);border:1px solid var(--line);padding:.1rem .6rem;border-radius:99px}
+.film .more{max-height:0;opacity:0;overflow:hidden;transition:all .6s;color:var(--ink);font-size:1.02rem}
+.film.open .more{max-height:300px;opacity:1;margin-top:1rem}
+.a1{background:radial-gradient(circle at 70% 40%,#ffb454 0 6%,transparent 7%),radial-gradient(circle at 70% 40%,rgba(255,180,84,.25),transparent 40%),radial-gradient(circle at 20% 70%,#1b2a55,transparent 50%),#050813}
+.a2{background:repeating-linear-gradient(90deg,#0b1020 0 40px,#111a33 40px 42px),#0b1020}
+.a2::after{content:"";position:absolute;inset:30% 0;background:linear-gradient(90deg,transparent,var(--ice),transparent);height:2px;animation:scan 3s infinite linear}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.a3{background:conic-gradient(from 200deg at 30% 60%,#2a0f1f,#ff5d73 25%,#2a0f1f 50%),#12060c}
+.a4{background:linear-gradient(135deg,#0b2a33,#061018 60%),#061018}
+.a4::before{content:"";position:absolute;left:12%;top:25%;width:56%;height:50%;border:2px solid var(--ice);border-radius:6px;box-shadow:0 0 30px rgba(111,211,255,.35)}
+.a5{background:radial-gradient(circle at 50% 120%,#ffb454,transparent 60%),#10080a}
+.a6{background:linear-gradient(120deg,#16102b,#0b0a16),#0b0a16}
+.a6::before{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:4rem;color:var(--amber);text-shadow:0 0 40px var(--amber)}
+.pipe{display:grid;gap:0;margin-top:3rem;border-left:2px solid var(--line)}
+.step{position:relative;padding:0 0 2.4rem 2rem}
+.step::before{content:"";position:absolute;left:-7px;top:.6rem;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 18px var(--amber)}
+.step b{font-family:var(--disp);font-size:1.7rem;letter-spacing:.04em}
+.step span{display:block;color:var(--dim)}
+.cut{margin-top:3rem;font-size:clamp(1.4rem,3.4vw,2.1rem);font-style:italic;max-width:24em}
+.contact{padding-bottom:8rem;text-align:left}
+.btn{display:inline-block;margin-top:1.4rem;padding:1rem 2rem;background:var(--amber);color:#1a0f00;font-family:var(--disp);font-weight:900;letter-spacing:.12em;font-size:1.3rem;text-decoration:none;border-radius:2px;transition:box-shadow .4s,transform .4s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 50px rgba(255,180,84,.6);transform:scale(1.04);outline:none}
+footer{border-top:1px solid var(--line);padding:2rem 1.4rem;text-align:center;color:var(--dim);font-size:.95rem}
+.rv{opacity:0;transform:translateY(24px);transition:all 1s}.rv.v{opacity:1;transform:none}
+@media(min-width:800px){.reel{grid-template-columns:repeat(2,1fr)}.film.wide{grid-column:span 2;grid-template-columns:1fr 1fr}.film.wide .art{height:auto;min-height:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}h1{filter:none;opacity:1;transform:none}.kicker,.sub{opacity:1}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas><div class="glow"></div>
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="title">
+    <div class="kicker">A story told in pixels, voice and light</div>
+    <h1>EYAZ</h1>
+    <div class="sub">AI Video &amp; Content Creator</div>
+  </div>
+  <a class="down" href="#work">Scroll to begin</a>
+</header>
+
+<main>
+<section id="work">
+  <h2 class="rv">Selected work</h2>
+  <p class="lead rv">Faceless videos, channel growth and small AI products, built from Chattogram with a PC and a lot of curiosity. Tap any card for more.</p>
+  <div class="reel">
+    <article class="film wide rv" tabindex="0"><div class="art a1"></div><div class="body">
+      <h3>Mind-Blowing Space Facts</h3>
+      <p>A faceless short-form series that turns big space ideas into fast, visual stories.</p>
+      <div class="more">Built around sub-second visual hooks, a distinctive custom Leonardo AI look, scale-comparison framing and themed sub-series. I studied the niche first and deliberately avoided generic voices, stock nebulae and “Did you know” openers.</div>
+      <span class="tag">YouTube Shorts</span><span class="tag">Leonardo AI</span><span class="tag">9:16 · 1:1 · 16:9</span></div></article>
+
+    <article class="film rv" tabindex="0"><div class="art a2"></div><div class="body">
+      <h3>AI Video Pipeline</h3>
+      <p>A repeatable workflow for fast-turnaround videos in any format.</p>
+      <div class="more">Voiceover, custom visuals, stock footage and editing are chained into one process, so a finished video takes a fraction of the usual time.</div>
+      <span class="tag">TTSMaker</span><span class="tag">CapCut</span></div></article>
+
+    <article class="film rv" tabindex="0"><div class="art a3"></div><div class="body">
+      <h3>The YouTube Channel</h3>
+      <p>From Among Us Shorts to retro gaming to faceless AI content.</p>
+      <div class="more">The channel grew with gameplay Shorts, then landed a 50K-view hit filming retro handheld gaming. It has since evolved into AI-generated storytelling.</div>
+      <span class="tag">Growth</span><span class="tag">50K-view hit</span></div></article>
+
+    <article class="film rv" tabindex="0"><div class="art a4"></div><div class="body">
+      <h3>Thumbnails &amp; Editing</h3>
+      <p>Thumbnails and cuts designed to stop the scroll.</p>
+      <div class="more">Clear subjects, strong contrast, and captions timed to the beat of the voiceover.</div>
+      <span class="tag">Thumbnail design</span><span class="tag">Video editing</span></div></article>
+
+    <article class="film rv" tabindex="0"><div class="art a5"></div><div class="body">
+      <h3>Promo Videos for Chattogram</h3>
+      <p>Short, punchy promo videos for local businesses.</p>
+      <div class="more">My production skills packaged as a local service: quick turnaround, social-ready formats, and outreach to small businesses around the city.</div>
+      <span class="tag">Local service</span><span class="tag">Social ads</span></div></article>
+
+    <article class="film wide rv" tabindex="0"><div class="art a6"></div><div class="body">
+      <h3>Agency &amp; AI Chatbot</h3>
+      <p>My agency, and the first AI chatbot I have built for it.</p>
+      <div class="more">The chatbot is the first of the AI tools I am building for clients, and the agency is where video, content and automation come together.</div>
+      <span class="tag">Agency</span><span class="tag">AI chatbot</span></div></article>
+  </div>
+</section>
+
+<section id="process">
+  <h2 class="rv">How a video gets made</h2>
+  <p class="lead rv">One pipeline, four stages, built for speed without looking rushed.</p>
+  <div class="pipe">
+    <div class="step rv"><b>Voice</b><span>A script turned into narration with TTSMaker.</span></div>
+    <div class="step rv"><b>Visuals</b><span>Custom scenes generated in Leonardo AI.</span></div>
+    <div class="step rv"><b>Footage</b><span>Pexels and Pixabay clips fill the gaps.</span></div>
+    <div class="step rv"><b>Edit</b><span>Cuts, captions and export in CapCut.</span></div>
+  </div>
+  <p class="cut rv">Also skilled in Microsoft Excel and PowerPoint, so the numbers and the pitch deck are covered too.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="rv">Let’s make something</h2>
+  <p class="lead rv">Need a promo video, a faceless channel or a chatbot for your business? Based in Chattogram, Bangladesh, working with clients anywhere.</p>
+  <a class="btn rv" href="#hero">Start a project</a>
+</section>
+</main>
+<footer>© Eyaz · Chattogram, Bangladesh</footer>
+
+<script>
+(function(){
+var hero=document.getElementById('hero');
+requestAnimationFrame(function(){setTimeout(function(){hero.classList.add('in')},150)});
+var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,S=[],mx=0,my=0,N=420;
+function size(){var d=window.devicePixelRatio||1;W=c.width=c.offsetWidth*d;H=c.height=c.offsetHeight*d}
+function mk(){return{x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}}
+size();for(var i=0;i<N;i++)S.push(mk());
+addEventListener('resize',size);
+addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+x.fillStyle='rgba(4,6,12,.28)';x.fillRect(0,0,W,H);
+var cx=W/2-mx*W*.08,cy=H/2-my*H*.08;
+for(var i=0;i<N;i++){var s=S[i];var pz=s.z;if(!still)s.z-=.0035;if(s.z<=.01){S[i]=mk();S[i].z=1;continue}
+var k=.45/s.z,px=cx+s.x*k*W*.5,py=cy+s.y*k*H*.5,k2=.45/(s.z+.02),qx=cx+s.x*k2*W*.5,qy=cy+s.y*k2*H*.5;
+var a=Math.min(1,(1-s.z)*1.4);x.strokeStyle=i%7?'rgba(236,232,223,'+a+')':'rgba(255,180,84,'+a+')';
+x.lineWidth=(1-s.z)*2.2*(window.devicePixelRatio||1);x.beginPath();x.moveTo(qx,qy);x.lineTo(px,py);x.stroke()}
+requestAnimationFrame(draw)}
+draw();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.film').forEach(function(f){
+function t(){f.classList.toggle('open')}
+f.addEventListener('click',t);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+})();
+</script>
+</body>
+</html>
